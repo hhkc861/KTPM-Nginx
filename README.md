@@ -25,10 +25,12 @@ những request vượt burst bị từ chối.
 
 - HTTP 200: 30
 - HTTP 429: 0
-- Tổng thời gian: 5,829 giây.
+- Tổng thời gian: 5,847 giây.
 
-Các request vượt tốc độ nhưng vẫn nằm trong burst
-phải chờ. Các request vượt burst vẫn bị từ chối.
+Khi bỏ `nodelay`, các request vượt tốc độ nhưng vẫn nằm
+trong burst phải chờ. Do gửi request tuần tự, Nginx
+điều tiết khoảng 200ms/request nên cả 30 request đều
+thành công. Nếu vượt burst, request vẫn bị từ chối.
 
 ![Không có nodelay](screenshots/without-nodelay.png)
 
