@@ -12,20 +12,20 @@ Các request vượt khả năng cho phép nhận HTTP 429.
 
 ## 1. Gửi 30 request khi có nodelay
 
-- HTTP 200: ...
-- HTTP 429: ...
-- Tổng thời gian: ... giây.
+- HTTP 200: 11
+- HTTP 429: 19
+- Tổng thời gian: 0,049 giây.
 
-Các request nằm trong burst được xử lý ngay,
+Các request trong burst được chuyển tiếp ngay,
 những request vượt burst bị từ chối.
 
 ![Có nodelay](screenshots/with-nodelay.png)
 
 ## 2. Gửi 30 request sau khi bỏ nodelay
 
-- HTTP 200: ...
-- HTTP 429: ...
-- Tổng thời gian: ... giây.
+- HTTP 200: 30
+- HTTP 429: 0
+- Tổng thời gian: 5,829 giây.
 
 Các request vượt tốc độ nhưng vẫn nằm trong burst
 phải chờ. Các request vượt burst vẫn bị từ chối.
